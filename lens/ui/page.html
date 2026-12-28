@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARO Lens</title>
+<script>
+try { var t = localStorage.getItem("faro-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f7f2, #1c2030);
+  --text: light-dark(#161613, #fff5df);
+  --main: light-dark(#1f7a6d, #175e54);
+  --on-main: light-dark(#fffbed, #fff5df);
+  --bad: light-dark(#b3261e, #ffa198);
+  --panel: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --line: color-mix(in srgb, var(--text) 18%, var(--bg));
+  --quiet: color-mix(in srgb, var(--text) 72%, var(--bg));
+  --small: 13px; --middle: 16px; --large: 24px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); font: var(--middle)/1.45 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+/* Text stays in a narrow column; the graph may use the whole width. */
+header, #pills, #lens, .head, #stale, #copied { max-width: 960px; margin-inline: auto; }
+header { display: flex; align-items: center; gap: 16px; }
+header svg { width: 72px; height: auto; border-radius: 8px; flex: none; }
+h1, h2 { margin: 0; font-size: var(--large); line-height: 1.2; }
+header p, .quiet { margin: 0; color: var(--quiet); }
+button, select, .file { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+:focus-visible, .file:focus-within { outline: 3px solid var(--main); outline-offset: 2px; }
+.main, #pills button[aria-pressed=true] { background: var(--main); border-color: var(--main); color: var(--on-main); }
+#theme { margin-left: auto; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+#theme i { width: 12px; height: 12px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 -10px 0 -4px, 0 10px 0 -4px, 10px 0 0 -4px, -10px 0 0 -4px, 7px 7px 0 -4px, -7px 7px 0 -4px, 7px -7px 0 -4px, -7px -7px 0 -4px;
+  transition: all .3s; }
+#theme[aria-pressed=true] i { width: 20px; height: 20px; background: transparent; box-shadow: inset -7px -4px 0 0 currentColor; }
+@media (prefers-reduced-motion: reduce) { #theme i { transition: none; } }
+#pills { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 28px; }
+#lens h2 { margin-bottom: 4px; }
+.row { display: grid; grid-template-columns: 220px 1fr; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.row h3 { margin: 8px 0 0; font-size: var(--middle); }
+#rows { margin-top: 20px; }
+.chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.chip { text-align: left; background: var(--panel); padding: 6px 12px; max-width: 100%; }
+.chip small, .node small { display: block; font-size: var(--small); color: var(--quiet); }
+.bad, .chip small.bad, .node small.bad { color: var(--bad); font-weight: 600; }
+.add { min-width: 44px; min-height: 44px; }
+select { max-width: 100%; min-height: 44px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#note { margin: 12px 0 0; }
+code { font-family: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; overflow-wrap: anywhere; }
+#graph { margin-top: 48px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+#scroll { overflow-x: auto; margin-top: 16px; padding-bottom: 8px; }
+#cols { position: relative; display: flex; gap: 24px; align-items: flex-start; width: max-content; margin: 0 auto; }
+#cols svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.col { display: flex; flex-direction: column; gap: 16px; width: 150px; }
+.node { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-wrap: anywhere; }
+.node.optional { border-style: dashed; }
+.node.owner { border-radius: 24px; padding: 12px 16px; }
+.node h3 { margin: 0 0 4px; font-size: var(--middle); }
+.node p { margin: 4px 0 0; font-size: var(--small); }
+textarea { width: 100%; height: 12em; margin-top: 12px; font: var(--small)/1.4 monospace; color: var(--text); background: var(--panel); border: 1px solid var(--line); }
+@media (max-width: 720px) {
+  body { padding: 16px; }
+  .row { grid-template-columns: 1fr; }
+  .row h3 { margin: 0; }
+  #cols { flex-direction: column; width: auto; gap: 16px; }
+  #cols svg { display: none; }
+  .col { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <!--MARK-->
+  <div><h1>FARO Lens</h1><p>Focus the Lens</p></div>
+  <button id="theme" type="button" aria-label="Dark theme" title="Light or dark" hidden><i aria-hidden="true"></i></button>
+</header>
+<main>
+  <noscript><p>This page needs JavaScript to show the lenses.</p></noscript>
+  <div id="pills" role="group" aria-label="Lenses"></div>
+  <section id="lens">
+    <h2 id="name"></h2>
+    <p id="about" class="quiet"></p>
+    <p id="unset" hidden>Not set up yet. Nothing runs with it.</p>
+    <div id="rows"></div>
+    <div class="actions">
+      <button id="download" class="main" type="button">Download</button>
+      <label class="file">Open a lens file<input id="open" type="file" accept=".json,application/json"></label>
+    </div>
+    <p id="note" role="status"></p>
+  </section>
+  <section id="graph" hidden>
+    <div class="head"><h2 id="title"></h2><button id="copy" type="button">Copy as Mermaid</button></div>
+    <p id="stale" class="quiet" hidden>Drawn from the graph as it was prepared. Changes above do not redraw it.</p>
+    <p id="copied" role="status" class="quiet"></p>
+    <div id="scroll"><div id="cols"></div></div>
+  </section>
+</main>
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+};
+const seats = new Map(DATA.seats.map(s => [s.config, s]));
+const seatOf = id => seats.get(id) || { config: id, state: "unresolved", label: id };
+const level = e => !e ? "" : e === "xhigh" ? "XHigh" : e[0].toUpperCase() + e.slice(1);
+const title = s => {
+  // An id the roster does not know has only itself as a label; show its model part.
+  const label = s.label && s.label !== s.config ? s.label : String(s.config).split(":")[1] || "Unknown";
+  return s.effort ? label + " · " + level(s.effort) : label;
+};
+// The default lens comes first and is the one shown.
+const lenses = DATA.lenses.slice().sort((a, b) => (b.key === "balanced-6-mx") - (a.key === "balanced-6-mx") || b.configured - a.configured);
+let current = lenses[0];
+let dirty = false;
+
+/* theme */
+const theme = $("theme"), system = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (document.documentElement.dataset.theme || (system.matches ? "dark" : "light")) === "dark";
+const showTheme = () => theme.setAttribute("aria-pressed", isDark());
+theme.hidden = false;
+theme.onclick = () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("faro-theme", next); } catch (e) {}
+  showTheme();
+};
+system.addEventListener("change", showTheme);
+showTheme();
+
+/* lens */
+function note(text, command) {
+  $("note").textContent = text;
+  if (command) $("note").append(" ", el("code", command));
+}
+
+function mine() {
+  if (!current.preset) return;
+  let name = current.name + ", my copy";
+  for (let n = 2; lenses.some(l => l.name === name); n++) name = current.name + ", my copy " + n;
+  current = { ...structuredClone(current), name, preset: false };
+  lenses.push(current);
+}
+
+function change(key, index, value) {
+  mine();
+  const assign = current.disciplines[key].assign;
+  if (value === "") assign.splice(index, 1);
+  else assign[index] = value;
+  dirty = true;
+  $("stale").hidden = false;
+  note("");
+  render();
+  const row = [...$("rows").children].find(r => r.dataset.key === key);
+  const buttons = row.querySelectorAll("button");
+  buttons[Math.min(index, buttons.length - 1)].focus();
+}
+
+// Swap a chip or "+" for a plain select of what can be assigned.
+function pick(button, key, index) {
+  const assign = current.disciplines[key].assign, now = assign[index];
+  const select = el("select");
+  select.setAttribute("aria-label", (now ? "Change " : "Add ") + "a specialist for " + (current.disciplines[key].name || key));
+  if (now) select.add(new Option(title(seatOf(now)) + " (" + (seatOf(now).harness || "unknown") + ")", now));
+  else select.add(new Option("Choose a specialist", ""));
+  for (const s of seats.values())
+    if (s.state === "ready" && !assign.includes(s.config)) select.add(new Option(title(s) + " (" + s.harness + ")", s.config));
+  if (now && assign.length > 1) select.add(new Option("Remove", ""));
+  let typing = false, done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    const changed = select.selectedIndex > 0;
+    if (changed) change(key, index, select.value);
+    else select.replaceWith(button);
+  };
+  // Arrowing through a closed select fires "change" at each step, so keyboard picks wait for Enter or leaving.
+  select.onkeydown = e => {
+    if (e.key === "Escape") { select.selectedIndex = 0; finish(); button.focus(); }
+    else if (e.key === "Enter") { e.preventDefault(); finish(); if (button.isConnected) button.focus(); }
+    else if (e.key !== "Tab") typing = true;
+  };
+  select.onpointerdown = () => { typing = false; };
+  select.onchange = () => { if (!typing) finish(); };
+  select.onblur = finish;
+  button.replaceWith(select);
+  select.focus();
+  try { select.showPicker(); } catch (e) {}
+}
+
+function chip(key, id, index) {
+  const s = seatOf(id), b = el("button", title(s), "chip");
+  b.type = "button";
+  b.title = "Change or remove";
+  b.append(el("small", s.harness || "not in the roster"));
+  if (s.state !== "ready") b.append(el("small", s.state + (s.reason ? ": " + s.reason : ""), "bad"));
+  b.onclick = () => pick(b, key, index);
+  return b;
+}
+
+function render() {
+  $("pills").replaceChildren(...lenses.map(l => {
+    const short = l.name.replace(/^Dataløs /, "");
+    const b = el("button", l.configured ? short : short + " · not set up");
+    b.type = "button";
+    b.setAttribute("aria-pressed", l === current);
+    b.onclick = () => { current = l; note(""); render(); $("pills").children[lenses.indexOf(l)].focus(); };
+    return b;
+  }));
+  $("name").textContent = current.name;
+  $("about").textContent = current.description || "";
+  $("unset").hidden = current.configured;
+  $("download").hidden = !current.configured;
+  $("rows").replaceChildren(...Object.entries(current.configured ? current.disciplines : {}).map(([key, d]) => {
+    const row = el("div", null, "row"), chips = el("div", null, "chips");
+    row.dataset.key = key;
+    chips.append(...d.assign.map((id, i) => chip(key, id, i)));
+    if ([...seats.values()].some(s => s.state === "ready" && !d.assign.includes(s.config))) {
+      const add = el("button", "+", "add");
+      add.type = "button";
+      add.setAttribute("aria-label", "Add a specialist to " + (d.name || key));
+      add.onclick = () => pick(add, key, d.assign.length);
+      chips.append(add);
+    }
+    row.append(el("h3", d.name || key), chips);
+    return row;
+  }));
+}
+
+/* files */
+const slug = name => name.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 41).replace(/-+$/, "") || "my-lens";
+
+$("download").onclick = () => {
+  const { name, description, configured, disciplines } = current;
+  const lens = { schema: "faro-lens/1", key: slug(name), name, description, configured, disciplines };
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(lens, null, 2) + "\n"], { type: "application/json" }));
+  a.download = lens.key + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href));
+  dirty = false;
+  note("Downloaded. To bring it into FARO, run:", "python3 tools/lens.py import " + a.download);
+};
+
+const isObject = v => v !== null && typeof v === "object" && !Array.isArray(v);
+function readLens(text) {
+  let d;
+  try { d = JSON.parse(text); } catch (e) { return null; }
+  if (!isObject(d) || d.schema !== "faro-lens/1" || typeof d.name !== "string" || !d.name || !isObject(d.disciplines)) return null;
+  if (!Object.values(d.disciplines).every(x => isObject(x) && Array.isArray(x.assign) && x.assign.every(i => typeof i === "string"))) return null;
+  return { ...d, description: String(d.description || ""), configured: d.configured !== false, preset: false };
+}
+
+$("open").onchange = async () => {
+  const file = $("open").files[0];
+  if (!file) return;
+  const lens = readLens(await file.text());
+  $("open").value = "";
+  if (!lens) return note("That is not a FARO lens file (faro-lens/1), so nothing was opened.");
+  lenses.push(lens);
+  current = lens;
+  note("Opened. It is shown here only until you import it.");
+  render();
+};
+
+addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+/* graph */
+function drawGraph(graph) {
+  $("graph").hidden = false;
+  $("title").textContent = graph.title + ": the order of work";
+  const nodes = new Map();
+  for (const task of Object.values(graph.tasks)) {
+    if (!nodes.has(task.node)) nodes.set(task.node, []);
+    nodes.get(task.node).push(task);
+  }
+  const name = n => n === "ux" ? "UX" : n[0].toUpperCase() + n.slice(1).replace(/-/g, " ");
+  const cols = [], boxes = new Map();
+  for (const [node, tasks] of nodes) {
+    const step = graph.steps[node] || 1;
+    cols[step] = cols[step] || el("div", null, "col");
+    const owner = tasks[0].by === "owner";
+    const box = el("div", null, "node" + (owner ? " owner" : "") + (tasks[0].optional ? " optional" : ""));
+    box.append(el("h3", (owner ? "Owner: " : "") + name(node)));
+    if (!owner) for (const t of tasks) {
+      const line = el("p", title(t));
+      if (t.state !== "ready") line.append(el("small", t.state, "bad"));
+      box.append(line);
+    }
+    if (tasks[0].optional) box.append(el("small", "optional"));
+    const needs = Object.keys(tasks[0].needs || {});
+    if (needs.length) box.append(el("small", "after " + needs.map(name).join(", ")));
+    cols[step].append(box);
+    boxes.set(node, box);
+  }
+  const svgNs = "http://www.w3.org/2000/svg", svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  $("cols").replaceChildren(svg, ...cols.filter(Boolean));
+  const draw = () => {
+    const origin = $("cols").getBoundingClientRect();
+    const paths = [];
+    for (const [node, tasks] of nodes)
+      for (const need of Object.keys(tasks[0].needs || {})) {
+        if (!boxes.has(need)) continue;
+        const a = boxes.get(need).getBoundingClientRect(), b = boxes.get(node).getBoundingClientRect();
+        const x1 = a.right - origin.left, y1 = a.top + a.height / 2 - origin.top;
+        const x2 = b.left - origin.left, y2 = b.top + b.height / 2 - origin.top;
+        const path = document.createElementNS(svgNs, "path");
+        path.setAttribute("d", `M${x1} ${y1}C${x1 + 20} ${y1} ${x2 - 20} ${y2} ${x2} ${y2}`);
+        if (boxes.get(need).classList.contains("optional")) path.setAttribute("stroke-dasharray", "5 4");
+        paths.push(path);
+      }
+    svg.replaceChildren(...paths);
+  };
+  new ResizeObserver(draw).observe($("cols"));
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(graph.mermaid);
+      $("copied").textContent = "Copied.";
+    } catch (e) {
+      const area = el("textarea", graph.mermaid);
+      area.readOnly = true;
+      area.setAttribute("aria-label", "Mermaid text");
+      $("copied").replaceChildren("Copying is blocked here. Select the text and copy it.", area);
+      area.select();
+    }
+  };
+}
+
+if (current) render();
+if (DATA.graph) drawGraph(DATA.graph);
+</script>
+</body>
+</html>

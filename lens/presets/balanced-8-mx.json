@@ -1,0 +1,64 @@
+{
+  "schema": "faro-lens/1",
+  "key": "balanced-8-mx",
+  "name": "Dataløs Balanced 8 M–X",
+  "description": "Focused independent perspectives on the disciplines that apply, with little duplication, broad creativity where it is valuable, and execution that follows the dependencies. Balanced: complementary specialists with sensible reasoning. 8: eight distinct models. M–X: medium through extra high.",
+  "configured": true,
+  "disciplines": {
+    "ux": {
+      "name": "UX",
+      "assign": [
+        "claude-code:claude-opus-5-6:high:none",
+        "pi:github-copilot/gpt-6.3-astra:medium:none"
+      ]
+    },
+    "architecture": {
+      "name": "Architecture",
+      "assign": [
+        "claude-code:claude-opus-5-6:high:none",
+        "pi:github-copilot/gpt-6.3-astra:medium:none"
+      ]
+    },
+    "performance": {
+      "name": "Performance and calibration",
+      "assign": [
+        "pi:minimax/MiniMax-M4:xhigh:none",
+        "claude-code:claude-sonnet-5-6:xhigh:none"
+      ]
+    },
+    "security": {
+      "name": "Security",
+      "assign": [
+        "claude-code:claude-sonnet-5-6:xhigh:none",
+        "agy:gemini-helium-high:high:none"
+      ]
+    },
+    "creative-intelligence": {
+      "name": "Creative Intelligence",
+      "assign": [
+        "claude-code:claude-opus-5-6:medium:none",
+        "pi:github-copilot/gpt-6.3-astra:medium:none",
+        "claude-code:claude-sonnet-5-6:medium:none",
+        "agy:gemini-helium-medium:medium:none",
+        "pi:minimax/MiniMax-M4:medium:none",
+        "pi:minimax/DeepSeek-Flash:medium:none",
+        "muse-code:muse-ember-1.1:medium:none",
+        "grok-cli:grok-4.7:medium:none"
+      ]
+    },
+    "verification": {
+      "name": "Testing and verification",
+      "assign": [
+        "claude-code:claude-sonnet-5-6:medium:none",
+        "pi:minimax/DeepSeek-Flash:medium:none"
+      ]
+    },
+    "documentation": {
+      "name": "Documentation",
+      "assign": [
+        "muse-code:muse-ember-1.1:medium:none",
+        "claude-code:claude-sonnet-5-6:medium:none"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"name": "faro-quota", "models": ["mock-1"], "quota": {"after_calls": 1, "retry_after": 3600, "message": "You exceeded your current quota, please check your plan and billing details."},
+ "defaults": {"tool_calls": [{"name": "read", "arguments": {"path": "README"}}], "usage": {"input_tokens": 250, "output_tokens": 15, "reasoning_tokens": 0, "cache_read_tokens": 0}}, "steps": []}

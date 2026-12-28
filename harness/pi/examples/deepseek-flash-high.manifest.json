@@ -1,0 +1,62 @@
+{
+  "schema": "faro.pi.manifest/v1",
+  "run_id": "@RUN@",
+  "participant": {
+    "label": "DeepSeek V4.1 Flash 1214 high (Pi, MiniMax plan)",
+    "route": "minimax-plan",
+    "model": "DeepSeek-Flash",
+    "effort": "high"
+  },
+  "task": {
+    "prompt": "@PROMPT@"
+  },
+  "billing": {
+    "allowed_classes": [
+      "subscription"
+    ]
+  },
+  "data_use": {
+    "classification": "TRAINING_PERMITTED"
+  },
+  "pi_models": {
+    "providers": {
+      "minimax": {
+        "baseUrl": "https://api.minimax.io/anthropic",
+        "api": "anthropic-messages",
+        "apiKey": "$MINIMAX_API_KEY",
+        "models": [
+          {
+            "id": "DeepSeek-Flash",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "xhigh": null,
+              "max": "max"
+            },
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 393216,
+            "compat": {
+              "forceAdaptiveThinking": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pi_models_note": "Pi 1.10.0 does not know this model id, and a print-mode run on a fresh agent dir would fall back to MiniMax-M3 fields. This entry follows the current pi.dev catalog entry for provider minimax (context 1000000, max output 393216, thinking low/high/max, adaptive thinking). Cost is zero: the MiniMax plan is a subscription, not a price; the plan has no per-token price, so the run record's cost estimate is not a bill. The catalog offers low, high and max (read once, 2026-12-16); the null entries hide the other levels, mirroring the M4 catalog entry's style, and the exact null set is not re-verified against the live catalog."
+}

@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Leak check on what is about to be committed. Turn on with: git config core.hooksPath .githooks"""
+import subprocess
+import sys
+import tempfile
+
+root = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+with tempfile.TemporaryDirectory() as staged:
+    subprocess.run(["git", "-C", root, "checkout-index", "--all", f"--prefix={staged}/"], check=True)
+    sys.exit(subprocess.run([sys.executable, "-B", f"{root}/scan/public_scan.py", staged,
+                             "--assets", f"{staged}/scan/assets.json"]).returncode)

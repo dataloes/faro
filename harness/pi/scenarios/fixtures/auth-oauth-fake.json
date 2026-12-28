@@ -1,0 +1,3 @@
+{ "anthropic": { "type": "oauth", "access": "FIXTURE-NOT-A-REAL-TOKEN", "refresh": "FIXTURE-NOT-A-REAL-TOKEN", "expires": 0 },
+  "xai": { "type": "oauth", "access": "FIXTURE-NOT-A-REAL-TOKEN", "refresh": "FIXTURE-NOT-A-REAL-TOKEN", "expires": 0 },
+  "openai-codex": { "type": "oauth", "access": "FIXTURE-NOT-A-REAL-TOKEN", "refresh": "FIXTURE-NOT-A-REAL-TOKEN", "expires": 0 } }

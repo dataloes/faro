@@ -1,0 +1,4 @@
+{"schema": "faro-record/1", "beam": "b.b0", "recorded_at": "2026-01-01T12:00:00Z",
+ "reason": "Sample decision. The baker made it a place.", "implement": true,
+ "winners": [{"source": "opus", "model": "Opus 5.6", "effort": "xhigh", "harness": "Claude Code", "discipline": ""}],
+ "contributions": [], "accepted": []}

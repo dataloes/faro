@@ -1,0 +1,4 @@
+# Lines public_scan.py may pass, one per line: <16 hex of sha256(rule + "\0" + line)>  reason
+# "line" is the whole line without its end, so any edit to it voids the entry. A private word is passed
+# only by an entry over "private-word\0" + path + "\0" + line: that one line of that one file.
+f6a4d603413191dc  LICENSE: the copyright line carries the holder's own name, kept by their choice

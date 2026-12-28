@@ -1,0 +1,21 @@
+{
+  "schema": "faro-beam/1",
+  "id": "harbour",
+  "title": "Sample: the next day's high tides (made-up data)",
+  "comparison": "model-only",
+  "brief": "brief.md",
+  "workspace": "workspace",
+  "completion": "COMPLETION.json",
+  "data_use": { "classification": "TRAINING_PERMITTED" },
+  "shared": {
+    "participant": { "effort": "default" },
+    "billing": { "allowed_classes": ["subscription"] },
+    "claude": { "capture": { "hooks": false } }
+  },
+  "seats": {
+    "amber": { "harness": "claude-code", "overlay": { "participant": { "model": "sample-amber" } } },
+    "birch": { "harness": "claude-code", "overlay": { "participant": { "model": "sample-birch" } } },
+    "cedar": { "harness": "claude-code", "overlay": { "participant": { "model": "sample-cedar" } } },
+    "dune": { "harness": "claude-code", "overlay": { "participant": { "model": "sample-dune" } } }
+  }
+}

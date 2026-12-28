@@ -1,0 +1,65 @@
+{
+  "schema": "faro.codex.manifest/v1",
+  "run_id": "@RUN@",
+  "participant": {
+    "route": "chatgpt-signin",
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  "task": {
+    "prompt": "@PROMPT@"
+  },
+  "billing": {
+    "class": "subscription",
+    "allowed_classes": [
+      "subscription"
+    ]
+  },
+  "harness": {
+    "bin": "/usr/local/bin/codex",
+    "args": [
+      "--skip-git-repo-check",
+      "-s",
+      "danger-full-access",
+      "-c",
+      "sandbox_workspace_write.network_access=true",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "web_search=\"live\"",
+      "-c",
+      "skills.bundled.enabled=false",
+      "-c",
+      "skills.include_instructions=false",
+      "-c",
+      "project_doc_max_bytes=0",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "remote_plugin",
+      "--disable",
+      "hooks",
+      "--disable",
+      "browser_use",
+      "--disable",
+      "browser_use_external",
+      "--disable",
+      "browser_use_full_cdp_access",
+      "--disable",
+      "computer_use",
+      "--disable",
+      "tool_suggest",
+      "--disable",
+      "image_generation",
+      "--disable",
+      "goals",
+      "--disable",
+      "skill_mcp_dependency_install"
+    ]
+  },
+  "data_use": {
+    "classification": "TRAINING_PERMITTED"
+  }
+}

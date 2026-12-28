@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 308" role="img" aria-label="A lighthouse sending out four separate beams">
+<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.4" fill="#121212"/></pattern><path id="shine" d="M0 -23Q1 -1 20 0Q1 1 0 23Q-1 1 -20 0Q-1 -1 0 -23"/></defs>
+<path class="bg-teal" fill="#1fb39d" d="M0 0h400v308H0z"/>
+<g class="beams" stroke="#101014" stroke-width="4" stroke-linejoin="round">
+<path class="beam" fill="#ffe767" d="M184 76L-6 6V56L184 82Z"/><path class="paper" fill="#fffbed" d="M184 86L-6 92V142L184 92Z"/>
+<path class="beam" fill="#ffe767" d="M216 76L406 6V56L216 82Z"/><path class="paper" fill="#fffbed" d="M216 86L406 92V142L216 92Z"/>
+</g>
+<g fill="white" class="glint"><use href="#shine" x="64" y="196"/><use href="#shine" transform="translate(98 172) scale(.45)"/><use href="#shine" transform="translate(336 188) scale(.8)"/></g>
+<g stroke="#101014" stroke-width="4" stroke-linejoin="round">
+<path class="sea" fill="#0e7f78" d="M-6 264Q22 246 50 262T106 262T162 262T218 262T274 262T330 262T386 262T442 262V314H-6Z"/>
+<path fill="#101014" d="M112 292L126 262L158 250L250 250L286 266L300 292Z"/>
+<path class="rock" fill="#7d86a3" d="M104 288L120 258L152 246L242 246L278 262L292 288Z"/>
+<path fill="#101014" d="M178 112H238L256 258H160Z"/>
+<path class="paper" fill="#fffbed" d="M170 112H230L248 254H152Z"/>
+<path class="red" fill="#ff4d21" d="M166.200 142H233.800L237.600 172H162.400Z"/>
+<path class="red" fill="#ff4d21" d="M158.600 202H241.400L245.200 232H154.800Z"/>
+<path fill="url(#dots)" stroke="none" d="M212 114H228L246 252H222Z"/>
+<path fill="#101014" d="M190 254V240Q190 226 200 226Q210 226 210 240V254Z"/>
+<path fill="#101014" d="M195 195V186Q195 180 200 180Q205 180 205 186V195Z"/>
+<path fill="#101014" d="M160 100H250V120H160Z"/>
+<path class="paper" fill="#fffbed" d="M154 98H246V112H154Z"/>
+<path class="beam" fill="#ffe767" d="M174 58H226V98H174Z"/>
+<path class="red" fill="#ff4d21" d="M164 58Q172 26 200 22Q228 26 236 58Z"/>
+<path d="M200 22V8" stroke-linecap="round"/>
+<path stroke="none" fill="#101014" d="M186 68Q190 68 190 76Q190 84 186 84Q182 84 182 76Q182 68 186 68ZM214 68Q218 68 218 76Q218 84 214 84Q210 84 210 76Q210 68 214 68Z"/>
+<path fill="none" stroke-width="3" stroke-linecap="round" d="M193 86Q200 93 207 86"/>
+</g>
+<path fill="none" class="foam" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M28 286Q40 278 52 286M320 290Q332 282 344 290M66 300Q76 293 86 300"/>
+</svg>

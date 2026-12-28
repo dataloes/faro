@@ -1,0 +1,43 @@
+{
+  "schema": "faro.claude-code.manifest/v1",
+  "run_id": "smoke-claude-code-1",
+  "data_use": {
+    "classification": "TRAINING_PERMITTED"
+  },
+  "participant": {
+    "model": "claude-haiku-5-5",
+    "effort": "default"
+  },
+  "task": {
+    "prompt": "Reply with exactly the word OK and nothing else."
+  },
+  "billing": {
+    "allowed_classes": [
+      "subscription"
+    ]
+  },
+  "limits": {
+    "wall_ms": 60000,
+    "kill_grace_ms": 2000
+  },
+  "claude": {
+    "args": [
+      "--permission-mode",
+      "auto",
+      "--setting-sources",
+      "project,local",
+      "--disable-slash-commands",
+      "--strict-mcp-config",
+      "--safe-mode"
+    ],
+    "settings": {
+      "autoMemoryEnabled": false,
+      "disableAllHooks": true,
+      "disableClaudeAiConnectors": true,
+      "enabledPlugins": {
+        "cc-plugin-agents-md@builtin": false,
+        "cc-plugin-plugin-authoring@builtin": false
+      }
+    }
+  }
+}

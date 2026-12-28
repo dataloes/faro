@@ -1,0 +1,3 @@
+{"name": "faro-slow-tool", "models": ["mock-1"],
+ "defaults": {"text": "done", "usage": {"input_tokens": 100, "output_tokens": 5, "reasoning_tokens": 0, "cache_read_tokens": 0}},
+ "steps": [ {"tool_calls": [{"name": "bash", "arguments": {"command": "echo started > marker.txt; sleep 30; echo finished >> marker.txt"}}]} ]}

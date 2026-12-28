@@ -1,0 +1,17 @@
+{
+ "openai": {
+  "type": "oauth",
+  "access": "FIXTURE-NOT-A-REAL-TOKEN",
+  "refresh": "FIXTURE-NOT-A-REAL-TOKEN",
+  "expires": 0,
+  "clientId": "FIXTURE-CLIENT",
+  "scopes": [
+   "openid",
+   "profile",
+   "email",
+   "offline_access",
+   "resource.invoke",
+   "chatgpt.tokens.use.direct"
+  ]
+ }
+}

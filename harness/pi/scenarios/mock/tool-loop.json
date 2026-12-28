@@ -1,0 +1,1 @@
+{"name": "faro-tool-loop", "models": ["mock-1"], "defaults": {"tool_calls": [{"name": "read", "arguments": {"path": "README"}}], "usage": {"input_tokens": 100, "output_tokens": 5, "reasoning_tokens": 0, "cache_read_tokens": 0}}, "steps": []}

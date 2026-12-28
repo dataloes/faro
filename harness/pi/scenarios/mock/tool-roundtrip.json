@@ -1,0 +1,58 @@
+{
+ "name": "faro-tool-roundtrip",
+ "models": [
+  "mock-1",
+  "mock-reasoning"
+ ],
+ "efforts": {
+  "mock-reasoning": [
+   "low",
+   "medium",
+   "high"
+  ]
+ },
+ "defaults": {
+  "text": "The README says the answer is 42.",
+  "usage": {
+   "input_tokens": 300,
+   "output_tokens": 20,
+   "reasoning_tokens": 0,
+   "cache_read_tokens": 200
+  }
+ },
+ "steps": [
+  {
+   "tool_calls": [
+    {
+     "name": "read",
+     "arguments": {
+      "path": "README"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 250,
+    "output_tokens": 15,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0
+   }
+  },
+  {
+   "tool_calls": [
+    {
+     "name": "bash",
+     "arguments": {
+      "command": "wc -l README; ls /proc/self/fd | wc -l; env | grep -c '^FARO_' ; env | cut -d= -f1 | sort | tr '\\n' ' '"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 280,
+    "output_tokens": 18,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 250
+   }
+  },
+  {}
+ ]
+}

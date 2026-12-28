@@ -1,0 +1,2 @@
+{"name": "faro-retries-exhausted", "models": ["mock-1"],
+ "defaults": {"error": {"status": 500, "message": "The server had an error"}}, "steps": []}

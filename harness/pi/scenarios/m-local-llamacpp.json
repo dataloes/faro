@@ -1,0 +1,19 @@
+{
+  "schema": "faro.pi.manifest/v1",
+  "run_id": "local-qwen05b-q4km",
+  "participant": { "label": "Qwen2.5-0.5B-Instruct Q4_K_M on llama.cpp b13171, CPU only", "route": "local-llamacpp", "model": "qwen2.5-0.5b-instruct-q4_k_m", "effort": "off" },
+  "endpoint": { "base_url": "http://127.0.0.1:18181/v1", "context_window": 8192, "max_tokens": 512 },
+  "local_model": {
+    "runtime": "llama.cpp",
+    "server_binary": "/path/to/llama-server",
+    "server_args": "-m /path/to/model.gguf--alias qwen2.5-0.5b-instruct-q4_k_m --host 127.0.0.1 --port 18181 -c 8192 -t 3 --jinja -np 1 --seed 42",
+    "release_artifact": "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-x64.tar.gz",
+    "release_artifact_sha256": "9dfd06783e12d2d03db426fa77497f380acea847b8b3ce1c24b9d6b11b401e9b",
+    "source_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "gpu_layers": 0
+  },
+  "task": { "prompt": "Use the read tool to read the file README, then tell me the answer it contains.", "workdir_template": "workdir-basic", "tools": ["read", "bash", "edit", "write"] },
+  "instrumentation": { "observer": true, "tap": true, "content": "full", "stream": "summary", "pi_mode": "json" },
+  "billing": { "allowed_classes": ["local"], "spend_authorized": false },
+  "retry": { "enabled": true, "maxRetries": 1, "baseDelayMs": 500 }
+}

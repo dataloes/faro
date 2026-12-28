@@ -1,0 +1,17 @@
+/* Example theme: warm paper and ink. Copy this file, change the colours, start the board with --theme.
+   light-dark(a,b) is "a in light mode, b in dark mode". Leave out what you want to keep. */
+:root{
+  --bg:light-dark(#f6f1e4,#1a1a17);
+  --card:light-dark(#fffdf6,#252520);
+  --ink:light-dark(#22211c,#f1eedf);
+  --soft:light-dark(#66614f,#b3ae9b);
+  --line:light-dark(#ded6c0,#3b3a32);
+  --done:light-dark(#dcead0,#2c4127);
+  --doneInk:light-dark(#2c5a1c,#cdeabd);
+  --run:light-dark(#f8e3b0,#4f3f17);
+  --runInk:light-dark(#6b4700,#f7dc92);
+  --bad:light-dark(#f4d3c8,#552b1f);
+  --badInk:light-dark(#8c2a10,#ffc9b8);
+  --wait:light-dark(#eee8d8,#2f2e28);
+  --bar1:#8a9a5b;--bar2:#c9a227;--bar3:#4f7d6b;
+}

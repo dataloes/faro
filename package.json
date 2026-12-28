@@ -1,0 +1,12 @@
+{
+	"name": "faro",
+	"description": "Framework for Agent Research and Observability. No dependencies.",
+	"private": true,
+	"license": "MIT",
+	"engines": { "node": ">=22.19" },
+	"scripts": {
+		"test": "node --test harness/*/test/*.test.mjs && python3 -m unittest discover -s tools -p 'test_*.py'",
+		"sample": "python3 tools/sample_beam.py",
+		"scan": "python3 scan/public_scan.py . --git --assets scan/assets.json"
+	}
+}

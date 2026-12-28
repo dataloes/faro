@@ -1,0 +1,11 @@
+{
+  "schema": "faro.pi.manifest/v1",
+  "run_id": "smoke-openai",
+  "participant": { "label": "mock-1 via OpenAI-style completions", "route": "mock-openai", "model": "mock-1", "effort": "off" },
+  "endpoint": { "reasoning_models": ["mock-reasoning"] },
+  "task": { "prompt": "Read the README and report the answer.", "workdir_template": "workdir-basic", "tools": ["read", "bash", "edit", "write"] },
+  "instrumentation": { "observer": true, "tap": true, "content": "full", "stream": "summary", "pi_mode": "json" },
+  "billing": { "allowed_classes": ["simulated"], "spend_authorized": false },
+  "retry": { "enabled": true, "maxRetries": 3, "baseDelayMs": 200 },
+  "limits": { "wall_ms": 60000 }
+}

@@ -1,0 +1,8 @@
+{"name": "faro-retries", "models": ["mock-1"],
+ "defaults": {"text": "recovered after transient failures", "usage": {"input_tokens": 100, "output_tokens": 10, "reasoning_tokens": 0, "cache_read_tokens": 0}},
+ "steps": [
+  {"error": {"status": 429, "retry_after": 1, "message": "Rate limit reached, retry later"}},
+  {"error": {"status": 500, "message": "The server had an error"}},
+  {"stream_fault": {"kind": "disconnect", "after_chunks": 2}},
+  {}
+ ]}

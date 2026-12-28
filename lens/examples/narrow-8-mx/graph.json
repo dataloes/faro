@@ -1,0 +1,89 @@
+{
+  "schema": "faro-graph/1",
+  "title": "Narrow 8: UX last",
+  "lens": "narrow-8-mx",
+  "nodes": {
+    "architecture": {
+      "discipline": "architecture",
+      "brief": "Decide the structure of the product in the vision. Deliver the architecture. Work alone.",
+      "produces": ["architecture.md"]
+    },
+    "creative-intelligence": {
+      "discipline": "creative-intelligence",
+      "brief": "Explore freely from the vision: original ideas, names, presentation and small features that make the product memorable. Work alone.",
+      "produces": ["creative.md"]
+    },
+    "performance": {
+      "discipline": "performance",
+      "brief": "Decide what must be fast or calibrated, how it is measured and what it costs. Deliver the performance decisions. Work alone.",
+      "needs": {"architecture": ["architecture.md"]},
+      "produces": ["performance.md"]
+    },
+    "security": {
+      "discipline": "security",
+      "brief": "Find what the product could damage, expose or be tricked into, and decide the protections. Deliver the findings and decisions. Work alone.",
+      "needs": {"architecture": ["architecture.md"]},
+      "produces": ["security.md"]
+    },
+    "ux": {
+      "discipline": "ux",
+      "brief": "Design what a person sees and does, on the architecture, performance and security decisions and the creative contributions that matter to it. Deliver that design. Work alone.",
+      "needs": {
+        "architecture": ["architecture.md"],
+        "performance": ["performance.md"],
+        "security": ["security.md"],
+        "creative-intelligence": ["creative.md"]
+      },
+      "produces": ["ux.md"]
+    },
+    "distillation": {
+      "by": "owner",
+      "brief": "The Owner chooses from the competing work and writes the one product to build.",
+      "needs": {
+        "architecture": ["architecture.md"],
+        "performance": ["performance.md"],
+        "security": ["security.md"],
+        "creative-intelligence": ["creative.md"],
+        "ux": ["ux.md"]
+      },
+      "produces": ["product.md"]
+    },
+    "plan": {
+      "optional": true,
+      "assign": ["claude-code:claude-opus-5-6:high:none"],
+      "brief": "Turn the product into an implementation wave graph: tasks, what each depends on and how each is checked. Deliver the plan, without adding scope.",
+      "needs": {"distillation": ["product.md"]},
+      "produces": ["plan.md"]
+    },
+    "build": {
+      "optional": true,
+      "assign": ["claude-code:claude-sonnet-5-6:medium:none"],
+      "brief": "Implement the product by following the plan. Deliver the source and notes on what was built, what was not and how it was checked.",
+      "needs": {"distillation": ["product.md"], "plan": ["plan.md"]},
+      "produces": ["source/", "build-notes.md"]
+    },
+    "verification": {
+      "optional": true,
+      "discipline": "verification",
+      "brief": "Check the build against the product and the performance and security decisions by running it. Deliver what passed, what failed and what you could not check. Work alone.",
+      "needs": {
+        "distillation": ["product.md"],
+        "performance": ["performance.md"],
+        "security": ["security.md"],
+        "build": ["source/", "build-notes.md"]
+      },
+      "produces": ["verification.md"]
+    },
+    "documentation": {
+      "optional": true,
+      "discipline": "documentation",
+      "brief": "Write the README from what was really built and verified, not from promises. Work alone.",
+      "needs": {
+        "distillation": ["product.md"],
+        "build": ["source/", "build-notes.md"],
+        "verification": ["verification.md"]
+      },
+      "produces": ["README.md"]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "faro-evidence/1",
+ "beam": "b1",
+ "state": "ready_for_independent_evaluation",
+ "freeze": "verified",
+ "seats": {
+  "opus": {"run": "b1-opus-2", "outcome": "completed", "sealed": true, "anchored": true, "mismatches": []},
+  "sonnet": {"run": "b1-sonnet-1", "outcome": "completed", "sealed": true, "anchored": true, "mismatches": []},
+  "astra": {"run": "b1-astra-1", "outcome": "interrupted", "sealed": false, "anchored": null, "mismatches": []},
+  "helium": {"run": "b1-helium-1", "outcome": "completed", "sealed": true, "anchored": null, "mismatches": []}
+ },
+ "at": "2026-01-01T12:00:00Z"
+}

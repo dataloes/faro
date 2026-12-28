@@ -1,0 +1,227 @@
+{
+	"docs/assets/graph.webp": {
+		"sha256": "ed08db9a5aa5096cdaee9fb6b01f3bcd66ac3ad4501a4241070eae28d9858d85",
+		"licence": "MIT",
+		"origin": "screenshot of the Lantern Room with example data"
+	},
+	"docs/assets/harbour-dark.webp": {
+		"sha256": "4f76a88e6297e0c7990b8d6e3792a940fb39c9f251b254c3eadcb18102616ec3",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/harbour-light.webp": {
+		"sha256": "ea9cd1f6bb21879774dd20130df5c35c39ce8db2fb0fd0eeb7ccf16535582b1a",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/instruments-dark.webp": {
+		"sha256": "5ec86a1987377ee61b32b41ce9959a6a998baaaf31b4bf82d5dff2b662c53d73",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/instruments-light.webp": {
+		"sha256": "9d8bafd6c06cf69388eae0f8ceb606b11f3bc5c181d1807d47edce230e849a7a",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/keeper-dark.webp": {
+		"sha256": "86fe92924c2ced7052020ea8de8cdb12d4bec0221cf41017a6be5119791ae7ee",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/keeper-light.webp": {
+		"sha256": "dac48bc1dc5b7f89ee47720e7bade25ad04b38bd93180040ae637e0814c59768",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/mark.png": {
+		"sha256": "733c1ac877ddc3f087fee7af1c6bfcc01ca9f980cefd439ad53fbfffb90de0d4",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/record-dark.webp": {
+		"sha256": "38dfa2ed906000efa621c0d1d3463088be46c8fe28e19f1146a3b42db41ab628",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/record-light.webp": {
+		"sha256": "c303be8933b0dc7f37087d8e2455064514136c6b5768cb2852b20bb04c86c81f",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/beam-dark.webp": {
+		"sha256": "6da1faf0d416c97a68a8a7382cce1df79a3c7acba33e8cb06cb14411b1e59d7d",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/beam-light.webp": {
+		"sha256": "28036fa92a1d83867ab07f4d97b61397d6c107499d48de53c0fb349fb874833c",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/bottle-amber-1.webp": {
+		"sha256": "26c15eff91a1b00362baf4823f8c9aeaa4c15c4bbc06b87bc9c69e4ef4a8be5b",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/bottle-birch-1.webp": {
+		"sha256": "67b3aa090cbb7493155b1884427aaa7774096ff0a6972d46bddf807b5bd4156b",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/bottle-cedar-1.webp": {
+		"sha256": "3f277976758ff279b76e6886ea35db3c5b6cff4b0dae5e7fcea82132b5db47cc",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/bottle-dune-1.webp": {
+		"sha256": "4113a257153d8be0d5b17c1f242a97846d8afe1956cfc825cc2f8a9eaa4abf6a",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/bottle-dune-2.webp": {
+		"sha256": "439fd4b3d8b05120d89b46806535c26424e81a67bdb89e660409737e04f7391e",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/cellar-dark.webp": {
+		"sha256": "3dceebd320b08e752fb3a4d94b18db50a805b5f9fb6c1ae076886e265bb7fa45",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/cellar-light.webp": {
+		"sha256": "9972d0ed739a4d6d2da0d1a5b8169e4346363eb1117e5de667bd1d952cb08cda",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-beam-dark.webp": {
+		"sha256": "8c2c4dbe8a51930cda3d3215e2a8b2b4f2c13cee3fed38ec41ea9d0145a57885",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-beam-light.webp": {
+		"sha256": "f2f5e7bcddf2ddc2bfb6bff0b47600edda692ed422c38c3fddaccf5f4fbad6e2",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-cellar-dark.webp": {
+		"sha256": "7014c106945787a9b0c82a63e0c272026f6ac2e8303c8eac41938f382de4e012",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-cellar-light.webp": {
+		"sha256": "b8c216b95fc412a66931bd31cd26ff6200d626ba925408a385c8ecf8d0ce115f",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-keeper-dark.webp": {
+		"sha256": "17533d66fb3c866cf512ddd6b7f111a25f90dc1f603686615726c0529e9d6c02",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-keeper-light.webp": {
+		"sha256": "cec51c91ad6152f46fad49b4221bcb34a833b5438aceccf77efc912e14ebfdd3",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-lantern-dark.webp": {
+		"sha256": "1ec1b9094e0c6b45ff9802f118963a53180d4703de1cd635e24af0cb66371123",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-lantern-light.webp": {
+		"sha256": "62e59b5bdc25cb389a97ae1fdb0af97284f2c8e0e64e2018b7ab97da14603ea0",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-lens-dark.webp": {
+		"sha256": "67e486d9de1679910ab00b7065a29f7489ed74026d4429ad6b0a132fd40ae937",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/floor-lens-light.webp": {
+		"sha256": "b1e854effa99328c5877def4b7aa6bbb1e63fdb3eb5f3e0b3b5d5a24fc9fbdcd",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/hero-dark.webp": {
+		"sha256": "d1efa12c3e1b8bb39aa35afc36cb0d71d37a5f9f1f48afee6aa7e408653acee8",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/hero-light.webp": {
+		"sha256": "c44f7df4bf1c8a46de7ba9821e4a1ff8de20100d6a0d05e20f71cf3bc443e9b3",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/hero-phone-dark.webp": {
+		"sha256": "fd703ab8413bd388ee8dc8e11d2e65fd195731c4a4a729422b2278a5ff9b6483",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/hero-phone-light.webp": {
+		"sha256": "5a579735911b281515bdfd086b3641d9bf06236b8480fbea22b52b640127175e",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/hero-still-dark.webp": {
+		"sha256": "0a2de05ad11fb6055e2933d02d4f3b5b3e2376a3d2144db80c60c21947945f7d",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/hero-still-light.webp": {
+		"sha256": "f2e63cfa7644cdfcbfeea7bd5df26bb058906cbc010f74dc4d3f84526074766c",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/keeper-dark.webp": {
+		"sha256": "5c4a55c84f1dc8d7099670e05cf53ab49ea03fd320cbea82de1c9c866cc7d09d",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/keeper-light.webp": {
+		"sha256": "dd57f6c646821d8c48acf55e22c5cddaeb9e620cea6ef04e2e6067fc440f9ec7",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/lantern-dark.webp": {
+		"sha256": "a9154faf9b09231463d9682a078f8fa4b444c7cdb9f9975fc736260ec57bb1c5",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/lantern-light.webp": {
+		"sha256": "b30c0b7e75d32014f5ac6250cfc31eff7519366a592159fbaaa69a027e555ff9",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/lens-dark.webp": {
+		"sha256": "65789ccc56ae76bfeea4a5ba3acb09c7619fc4db206ca21f1771fcce3da6be84",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/lens-light.webp": {
+		"sha256": "b115f3320de4c38fd3ca6b39b742497ed9b83e257c7943c132ad1cb09aa86b06",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/shore.webp": {
+		"sha256": "6fdfc0f527ca2019fc3e63237efd91ef2d9254b1681bb59fab0f8e02a7fd7096",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/studio/social-preview.png": {
+		"sha256": "eddaa7db0af01b2bb898df801bffedb71a1edc97b8ad398c3ecc72a2ac9c176e",
+		"licence": "MIT",
+		"origin": "drawn for FARO"
+	},
+	"docs/assets/verdict-dark.webp": {
+		"sha256": "3de13575bdc0820301e57471b27d7369ea2f494917bfb60d31f74d25ad0344cb",
+		"licence": "MIT",
+		"origin": "screenshot of the Lantern Room with example data"
+	},
+	"docs/assets/verdict-light.webp": {
+		"sha256": "1206fc534171ec96fd72b189d0125dc2a617f0c4dbf897d87f5c20dbc9902048",
+		"licence": "MIT",
+		"origin": "screenshot of the Lantern Room with example data"
+	}
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "faro-lens/1",
+  "key": "narrow-8-mx",
+  "name": "Dataløs Narrow 8 M–X",
+  "description": "One specialist per discipline and broad Creative Intelligence. UX is the last research and design lane. Narrow: one owner for each discipline. 8: eight distinct models. M–X: medium through extra high. DeepSeek has no Medium, so it runs at High.",
+  "configured": true,
+  "disciplines": {
+    "architecture": {
+      "name": "Architecture",
+      "assign": [
+        "claude-code:claude-opus-5-6:high:none"
+      ]
+    },
+    "performance": {
+      "name": "Performance and calibration",
+      "assign": [
+        "agy:gemini-helium-high:high:none"
+      ]
+    },
+    "security": {
+      "name": "Security",
+      "assign": [
+        "claude-code:claude-sonnet-5-6:xhigh:none"
+      ]
+    },
+    "creative-intelligence": {
+      "name": "Creative Intelligence",
+      "assign": [
+        "claude-code:claude-opus-5-6:medium:none",
+        "agy:gemini-helium-medium:medium:none",
+        "muse-code:muse-ember-1.1:medium:none",
+        "grok-cli:grok-4.7:medium:none",
+        "pi:minimax/MiniMax-M4:medium:none",
+        "pi:minimax/DeepSeek-Flash:high:none"
+      ]
+    },
+    "ux": {
+      "name": "UX",
+      "assign": [
+        "pi:github-copilot/gpt-6.3-astra:medium:none"
+      ]
+    },
+    "verification": {
+      "name": "Testing and verification",
+      "assign": [
+        "muse-code:muse-ember-1.1:medium:none"
+      ]
+    },
+    "documentation": {
+      "name": "Documentation",
+      "assign": [
+        "claude-code:claude-sonnet-5-6:high:none"
+      ]
+    }
+  }
+}

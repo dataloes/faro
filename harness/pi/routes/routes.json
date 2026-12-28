@@ -1,0 +1,363 @@
+{
+  "$comment": "FARO-Pi route registry. A route = (Pi provider id, credential kind, endpoint, billing class, policy). The runner refuses any route/billing combination the manifest does not explicitly allow. Policy statements are a reading of provider terms at the time of writing: check them for your own account.",
+  "billing_classes": {
+    "simulated": "No provider. Tokens and limits are scripted by a mock. No money, no entitlement.",
+    "local": "Inference on hardware the operator controls. No per-token charge; cost is hardware/energy, outside this record.",
+    "subscription": "Drawn from the usage allowance of a consumer/pro/business plan the operator already pays a flat fee for.",
+    "included_api_credits": "Metered API usage paid from credits that a plan includes at no extra charge (falls through to metered_api when exhausted unless the provider stops).",
+    "free_allowance": "Metered API usage paid from a free/promotional allowance not tied to a paid plan.",
+    "metered_api": "Separately billed pay-per-token API usage (prepaid credits or invoice)."
+  },
+  "data_use_training": {
+    "none_verified": "A verified no-training term: set only for routes that never leave the machine (mock and local).",
+    "may_train": "The route is known to allow provider training on what is sent (for example the free OpenCode Go routes).",
+    "unverified": "Nobody verified the provider's data-use terms; subscription and paid API routes are here. Payment alone is never proof of no training."
+  },
+  "routes": {
+    "mock-openai": {
+      "kind": "mock",
+      "pi_provider": "faro-mock-openai",
+      "api": "openai-completions",
+      "endpoint_path": "/v1",
+      "credential": "placeholder",
+      "billing_class": "simulated",
+      "data_use": {
+        "training": "none_verified"
+      },
+      "policy": "permitted",
+      "tap": "supported"
+    },
+    "mock-anthropic": {
+      "kind": "mock",
+      "pi_provider": "faro-mock-anthropic",
+      "api": "anthropic-messages",
+      "endpoint_path": "",
+      "credential": "placeholder",
+      "billing_class": "simulated",
+      "data_use": {
+        "training": "none_verified"
+      },
+      "policy": "permitted",
+      "tap": "supported"
+    },
+    "local-llamacpp": {
+      "kind": "local",
+      "pi_provider": "faro-local-llamacpp",
+      "api": "openai-completions",
+      "endpoint_path": "/v1",
+      "credential": "placeholder",
+      "billing_class": "local",
+      "data_use": {
+        "training": "none_verified"
+      },
+      "policy": "permitted",
+      "tap": "supported"
+    },
+    "openai-codex-subscription": {
+      "kind": "hosted",
+      "pi_provider": "openai-codex",
+      "api": "openai-codex-responses",
+      "upstream": "https://chatgpt.com/backend-api",
+      "credential": "oauth",
+      "env_allow": [],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "overage_risk": "ChatGPT Plus/Pro users can buy additional credits after hitting plan limits; a run can therefore continue on purchased credits. No per-request wire field distinguishes the two.",
+      "policy": "needs-attestation",
+      "tap": "unsupported-by-default",
+      "tap_note": "Transport may be WebSocket; Pi's request shaping is keyed on the real host. Observer-only evidence.",
+      "attestation": "openai-codex-third-party-client-permitted",
+      "policy_reason": "Pi's openai-codex sign-in uses the Codex CLI's own OAuth client id (packages/ai/src/auth/oauth/openai-codex.ts:22) and speaks the Codex Responses protocol to chatgpt.com/backend-api with 'originator: pi' (packages/ai/src/api/openai-codex-responses.ts:293). Requests are not disguised as the Codex CLI, and OpenAI's Sign in with ChatGPT page lists Pi as an open-source integration, but the documented third-party flow is the direct token-sharing route (route openai-chatgpt-signin); no provider text was found that authorizes another client to reuse the Codex CLI client id. The operator must attest permission before the route is used.",
+      "overage_guard": "subscription-overage-disabled"
+    },
+    "openai-chatgpt-signin": {
+      "kind": "hosted",
+      "pi_provider": "openai",
+      "api": "openai-responses",
+      "upstream": "https://api.openai.com/v1",
+      "credential": "oauth",
+      "env_allow": [],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "overage_risk": "Same plan allowance as Codex; purchased credits possible after limits.",
+      "policy": "permitted",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi auto-detects compat from the base URL (e.g. developer role only for api.openai.com); re-pointing the base URL changes the request. Observer-only evidence.",
+      "required_scopes": [
+        "chatgpt.tokens.use.direct"
+      ],
+      "required_scopes_reason": "OpenAI's open-source sign-in documentation: a valid ID token alone does not authorize ChatGPT plan usage; the granted scopes must include chatgpt.tokens.use.direct. Pi enforces this at login (packages/ai/src/auth/oauth/openai-chatgpt.ts:170) and stores the granted scope names; the harness re-checks the stored names before every run.",
+      "overage_guard": "subscription-overage-disabled"
+    },
+    "openai-api": {
+      "kind": "hosted",
+      "pi_provider": "openai",
+      "api": "openai-responses",
+      "upstream": "https://api.openai.com/v1",
+      "credential": "api_key",
+      "env_allow": [
+        "OPENAI_API_KEY"
+      ],
+      "billing_class": "metered_api",
+      "data_use": {
+        "training": "unverified"
+      },
+      "billing_class_alternatives": [
+        "included_api_credits"
+      ],
+      "billing_note": "Eligible ChatGPT Pro and Business subscribers can claim monthly API credits for a linked API organization; the same API key then spends those credits first and afterwards fails with credit_balance_exhausted or continues on purchased credit. Codex usage through API keys is not covered by that benefit. Which pool paid is visible only in the account, not on the wire: the manifest must state the class and the record marks it 'requested', never 'observed'.",
+      "policy": "permitted-with-spend-authorization",
+      "tap": "unsupported-by-default"
+    },
+    "anthropic-api": {
+      "kind": "hosted",
+      "pi_provider": "anthropic",
+      "api": "anthropic-messages",
+      "upstream": "https://api.anthropic.com",
+      "credential": "api_key",
+      "env_allow": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "billing_class": "metered_api",
+      "data_use": {
+        "training": "unverified"
+      },
+      "billing_class_alternatives": [
+        "included_api_credits"
+      ],
+      "billing_note": "Claude Max/Ultra/Team plans include monthly API credits once a Console organization is linked. The same API key then spends included credits first. Which pool paid is visible only in the Console, not on the wire: the manifest must state the class and the record marks it 'requested', never 'observed'.",
+      "policy": "permitted-with-spend-authorization",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi enables message threads only for api.anthropic.com; a re-pointed base URL changes request shape."
+    },
+    "anthropic-subscription-oauth": {
+      "kind": "hosted",
+      "pi_provider": "anthropic",
+      "api": "anthropic-messages",
+      "upstream": "https://api.anthropic.com",
+      "credential": "oauth",
+      "env_allow": [],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "policy": "blocked",
+      "policy_reason": "Pi 1.10.0 sends Claude subscription OAuth requests with user-agent 'claude-cli/2.1.322', 'x-app: cli', the claude-code beta flag and a leading system block 'You are Claude Code, Anthropic's official CLI for Claude.' (packages/ai/src/api/anthropic-messages.ts:111,1218-1219,1307,1409). That presents a third-party harness as Anthropic's own client, which FARO's boundary forbids (no impersonation of privileged clients) and which Anthropic's Claude Code legal page does not permit for third-party tools. It also injects a system block, so it would not be an unmodified-prompt comparison. Pi itself warns the usage is billed per token as extra usage, not to the plan."
+    },
+    "xai-subscription": {
+      "kind": "hosted",
+      "pi_provider": "xai",
+      "api": "openai-responses",
+      "upstream": "https://api.x.ai/v1",
+      "credential": "oauth",
+      "env_allow": [],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "policy": "needs-attestation",
+      "attestation": "xai-subscription-third-party-permitted",
+      "policy_reason": "Pi implements 'Sign in with SuperGrok or X Premium' (device flow, scope includes grok-cli:access api:access). xAI has announced subscription sign-in for several named open-source agents, but no xAI page naming Pi was found and xAI states OAuth applications are available to select partners. The operator must attest that this client is permitted before the route is used.",
+      "tap": "unsupported-by-default",
+      "overage_risk": "xAI accounts can hold prepaid balance and auto top-up; turning auto top-up off does not by itself stop a prepaid balance from being spent. No per-request wire field shows which pool paid.",
+      "overage_guard": "subscription-overage-disabled"
+    },
+    "xai-api": {
+      "kind": "hosted",
+      "pi_provider": "xai",
+      "api": "openai-responses",
+      "upstream": "https://api.x.ai/v1",
+      "credential": "api_key",
+      "env_allow": [
+        "XAI_API_KEY"
+      ],
+      "billing_class": "metered_api",
+      "data_use": {
+        "training": "unverified"
+      },
+      "billing_class_alternatives": [
+        "free_allowance"
+      ],
+      "billing_note": "xAI API is prepaid credits; promo codes exist. Whether a request spent promotional or purchased credit is not on the wire.",
+      "policy": "permitted-with-spend-authorization",
+      "tap": "unsupported-by-default"
+    },
+    "minimax-plan": {
+      "kind": "hosted",
+      "pi_provider": "minimax",
+      "api": "anthropic-messages",
+      "upstream": "https://api.minimax.io/anthropic",
+      "credential": "api_key",
+      "env_allow": [
+        "MINIMAX_API_KEY"
+      ],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "billing_note": "A MiniMax plan key is a flat-fee plan credential delivered as a per-run environment variable; it is not an OAuth sign-in. Pi's provider id is 'minimax'.",
+      "overage_risk": "Not established: whether an account holds purchased credits or an auto top-up that a plan key could draw on once the plan allowance is gone, and no wire field shows which pool paid.",
+      "overage_guard": "subscription-overage-disabled",
+      "policy": "permitted",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi's request shaping is keyed on the real host; observer-only evidence, as for every hosted route."
+    },
+    "opencode-go-plan": {
+      "kind": "hosted",
+      "pi_provider": "opencode-go",
+      "api": "openai-responses",
+      "upstream": "https://opencode.ai/inference/go/openai/v1",
+      "credential": "api_key",
+      "env_allow": [
+        "OPENCODE_API_KEY"
+      ],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "may_train"
+      },
+      "billing_note": "OpenCode Go subscription key. The same variable also serves OpenCode Zen (provider 'opencode'), which is pay-per-use and is NOT this route. Models priced 0 draw no allowance.",
+      "overage_risk": "Not established: whether an account holds a pay-as-you-go balance or auto top-up; no wire field shows which pool paid.",
+      "overage_guard": "subscription-overage-disabled",
+      "policy": "permitted",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi's request shaping is keyed on the real host; observer-only evidence, as for every hosted route.",
+      "privacy_note": "Free Go models can be refused by the account's training-consent privacy setting. The harness does not read or change that setting."
+    },
+    "opencode-go-anthropic-plan": {
+      "kind": "hosted",
+      "pi_provider": "opencode-go",
+      "api": "anthropic-messages",
+      "upstream": "https://opencode.ai/inference/go/anthropic",
+      "credential": "api_key",
+      "env_allow": [
+        "OPENCODE_API_KEY"
+      ],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "may_train"
+      },
+      "billing_note": "OpenCode Go subscription key. The same variable also serves OpenCode Zen (provider 'opencode'), which is pay-per-use and is NOT this route. Models priced 0 draw no allowance.",
+      "overage_risk": "Not established: whether an account holds a pay-as-you-go balance or auto top-up; no wire field shows which pool paid.",
+      "overage_guard": "subscription-overage-disabled",
+      "policy": "permitted",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi's request shaping is keyed on the real host; observer-only evidence, as for every hosted route."
+    },
+    "github-copilot-plan": {
+      "kind": "hosted",
+      "pi_provider": "github-copilot",
+      "api": "openai-responses",
+      "upstream": "https://api.individual.githubcopilot.com",
+      "credential": "api_key",
+      "env_allow": [
+        "COPILOT_GITHUB_TOKEN"
+      ],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "may_train"
+      },
+      "billing_note": "A GitHub Copilot plan. The run gets only a Copilot access token that lives about a day, through Pi's own COPILOT_GITHUB_TOKEN variable; the GitHub sign-in that mints it stays with the operator. Usage is token based and draws the plan's monthly credits.",
+      "overage_risk": "Depends on the account: check whether paid overage is permitted before a run.",
+      "overage_guard": "subscription-overage-disabled",
+      "policy": "permitted",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi's request shaping is keyed on the real host; observer-only evidence, as for every hosted route.",
+      "privacy_note": "GitHub's documentation (2026): on Free, Pro, Pro+ and Max plans interactions may be used to train models unless the user has switched it off in the Copilot settings. The harness does not read or change that switch."
+    },
+    "meta-plan": {
+      "kind": "hosted",
+      "pi_provider": "meta",
+      "api": "openai-responses",
+      "upstream": "https://api.meta.ai/v1",
+      "credential": "api_key",
+      "env_allow": [
+        "META_API_KEY"
+      ],
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "billing_note": "A Meta (Muse) subscription. Pi's sign-in mints a model key that lives about a day and sends it as a plain API key; the run gets only that key, never the identity token that renews it.",
+      "overage_risk": "Not established: no wire field shows whether the subscription or purchased credit paid.",
+      "policy": "permitted",
+      "tap": "unsupported-by-default",
+      "tap_note": "Pi's request shaping is keyed on the real host; observer-only evidence, as for every hosted route."
+    },
+    "requesty-free": {
+      "kind": "hosted",
+      "pi_provider": "requesty",
+      "api": "openai-completions",
+      "upstream": "https://router.requesty.ai/v1",
+      "credential": "api_key",
+      "env_allow": [
+        "REQUESTY_API_KEY"
+      ],
+      "billing_class": "free_allowance",
+      "data_use": {
+        "training": "may_train"
+      },
+      "billing_note": "Zero-price model ids only; the class needs billing.spend_authorized in the run copy, which names one fixed model and no fallback.",
+      "policy": "permitted",
+      "tap": "unsupported-by-default"
+    },
+    "openrouter-free": {
+      "kind": "hosted",
+      "pi_provider": "openrouter",
+      "api": "openai-completions",
+      "upstream": "https://openrouter.ai/api/v1",
+      "credential": "api_key",
+      "env_allow": [
+        "OPENROUTER_API_KEY"
+      ],
+      "billing_class": "free_allowance",
+      "data_use": {
+        "training": "may_train"
+      },
+      "billing_note": "Zero-price model ids only; the class needs billing.spend_authorized in the run copy, which names one fixed model and no fallback.",
+      "policy": "permitted",
+      "tap": "unsupported-by-default"
+    },
+    "claude-code-native": {
+      "kind": "native-loop",
+      "credential": "provider-native sign-in (never handled by this harness)",
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "policy": "not-integrated",
+      "loop": "Claude Code (unmodified published binary, `claude -p --output-format stream-json`)",
+      "policy_reason": "The provider-permitted way to use a Claude subscription is the end user signing in to the unmodified Claude Code binary. That is a provider-native agent loop with its own system prompt, tools and retry behaviour, not Pi's loop: its results are a separate participant class ('agent product'), never a model-only comparison with Pi runs. FARO has a separate adapter for it, harness/claude-code; this harness does not launch it, and the entry exists so the matrix is machine-readable and a manifest naming it is refused with this explanation instead of being silently mapped onto a Pi route."
+    },
+    "codex-sdk-native": {
+      "kind": "native-loop",
+      "credential": "provider-native sign-in (never handled by this harness)",
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "policy": "not-integrated",
+      "loop": "OpenAI Codex SDK / Codex CLI (spawns the CLI, JSONL events)",
+      "policy_reason": "Provider-native agent loop (Codex's own prompts, tools and sandbox). Separate participant class; FARO has a separate adapter for it, harness/codex; it is not launched by this harness. For Codex-plan use inside Pi's loop see openai-chatgpt-signin (documented) and openai-codex-subscription (needs attestation)."
+    },
+    "grok-build-native": {
+      "kind": "native-loop",
+      "credential": "provider-native sign-in (never handled by this harness)",
+      "billing_class": "subscription",
+      "data_use": {
+        "training": "unverified"
+      },
+      "policy": "not-integrated",
+      "loop": "Grok Build SDK with a user Build key",
+      "policy_reason": "Provider-native agent loop documented by xAI as drawing on the seat's included first-party pool. Separate participant class; not launched by this harness. SDK event shapes were never exercised by any submission."
+    }
+  },
+  "attestations": {
+    "openai-codex-third-party-client-permitted": "A named operator confirms that using Pi's openai-codex sign-in (which reuses the Codex CLI's OAuth client id against chatgpt.com/backend-api) is permitted for this account and this use.",
+    "xai-subscription-third-party-permitted": "A named operator confirms that xAI permits Pi's device-code client to draw on this seat's subscription allowance.",
+    "subscription-overage-disabled": "A named operator confirms that, for the signed-in account, purchased credits / extra usage / auto top-up cannot be consumed once the plan allowance is exhausted (or that none exist). Without it a subscription run needs billing.spend_authorized, because the wire does not show which pool paid."
+  }
+}

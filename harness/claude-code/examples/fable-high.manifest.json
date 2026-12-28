@@ -1,0 +1,40 @@
+{
+  "schema": "faro.claude-code.manifest/v1",
+  "run_id": "@RUN@",
+  "participant": {
+    "model": "claude-fable-5-2",
+    "effort": "high"
+  },
+  "task": {
+    "prompt": "@PROMPT@"
+  },
+  "billing": {
+    "allowed_classes": [
+      "subscription"
+    ]
+  },
+  "claude": {
+    "binary": "/usr/local/bin/claude",
+    "args": [
+      "--permission-mode",
+      "auto",
+      "--setting-sources",
+      "project,local",
+      "--disable-slash-commands",
+      "--strict-mcp-config",
+      "--safe-mode"
+    ],
+    "settings": {
+      "autoMemoryEnabled": false,
+      "disableAllHooks": true,
+      "disableClaudeAiConnectors": true,
+      "enabledPlugins": {
+        "cc-plugin-agents-md@builtin": false,
+        "cc-plugin-plugin-authoring@builtin": false
+      }
+    }
+  },
+  "data_use": {
+    "classification": "TRAINING_PERMITTED"
+  }
+}

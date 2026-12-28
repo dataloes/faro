@@ -1,0 +1,20 @@
+{"schema": "faro-beams/1",
+ "participants": [
+  {"id": "opus", "model": "Opus 5.6", "effort": "xhigh", "harness": "Claude Code"},
+  {"id": "sonnet", "model": "Sonnet 5.6", "effort": "max", "harness": "Claude Code"},
+  {"id": "astra", "model": "Astra 6.3", "effort": "medium", "harness": "Pi"},
+  {"id": "helium", "model": "Gemini Helium", "effort": "high", "harness": "Antigravity CLI"}
+ ],
+ "beams": [
+  {"id": "b0", "name": "First Light"},
+  {"id": "b1", "name": "Paper Garden"},
+  {"id": "b2", "name": "Tiny Atlas"},
+  {"id": "b3", "name": "Night Ferry"}
+ ],
+ "cells": {
+  "opus": {"b0": {"state": "done", "minutes": 33}, "b1": {"state": "done", "minutes": 74, "redone": true},"b2": {"state": "done", "minutes": 52}, "b3": {"state": "running", "minutes": 18, "note": "writing the report", "ticks": {"report": false, "readme": false, "site": true}}},
+  "sonnet": {"b0": {"state": "done", "minutes": 29}, "b1": {"state": "done", "minutes": 41}, "b2": {"state": "running", "minutes": 63, "note": "second design", "ticks": {"report": true, "readme": false, "site": false}}, "b3": {"state": "queued"}},
+  "astra": {"b0": {"state": "done", "minutes": 58}, "b1": {"state": "stuck", "note": "no progress since the first hour"}, "b2": {"state": "done", "minutes": 95}},
+  "helium": {"b0": {"state": "done", "minutes": 21}, "b1": {"state": "done", "minutes": 37}, "b2": {"state": "disqualified"}, "b3": {"state": "running", "minutes": 6}}
+ }
+}

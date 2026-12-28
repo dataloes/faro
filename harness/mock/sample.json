@@ -1,0 +1,21 @@
+{
+  "name": "public-sample",
+  "models": ["mock-1", "mock-reasoning"],
+  "efforts": {"mock-reasoning": ["low", "medium", "high"]},
+  "quota": {"after_calls": 12, "retry_after": 60},
+  "defaults": {
+    "text": "hello from the mock",
+    "usage": {"input_tokens": 120, "output_tokens": 30, "reasoning_tokens": 0, "cache_read_tokens": 80}
+  },
+  "steps": [
+    {},
+    {"tool_calls": [{"name": "read", "arguments": {"path": "README"}}]},
+    {"error": {"status": 429, "retry_after": 2, "message": "Rate limit reached, retry later"}},
+    {"error": {"status": 429, "message": "Rate limit reached"}},
+    {"error": {"status": 500, "message": "The server had an error"}},
+    {"stream_fault": {"kind": "malformed", "after_chunks": 2}},
+    {"stream_fault": {"kind": "disconnect", "after_chunks": 2}},
+    {"delay_ms": 300, "usage": {"input_tokens": 500, "output_tokens": 200, "reasoning_tokens": 150, "cache_read_tokens": 0}},
+    {"chunk_delay_ms": 100}
+  ]
+}

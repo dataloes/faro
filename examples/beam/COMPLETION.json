@@ -1,0 +1,22 @@
+{
+  "schema": "faro-completion/2",
+  "beam": "harbour",
+  "frozen_at": "2026-12-28T00:00:00Z",
+  "frozen_by": "the sample's author",
+  "frozen_sha256": "3a8ee0c114c94cb52c00928e2c0ded36df62751100ddb68737902d1b430ed304",
+  "launch_released_at": null,
+  "seats": ["amber", "birch", "cedar", "dune"],
+  "deliverables": [
+    { "id": "answer", "required": true, "per_seat": true,
+      "artifact_glob_or_path": "bundles/harbour-{seat}-*/work/answer.md" },
+    { "id": "distillation", "required": true, "per_seat": true, "independent": true,
+      "artifact": "bundles/harbour-{seat}-*/work/distillation.md" }
+  ],
+  "evaluators": [{ "id": "Reviewer One", "kind": "person", "model": null }],
+  "grading": {
+    "criteria": [{ "id": "tides", "text": "Every high tide of the fourth day, with a time and a height" }],
+    "participant_notice": "Your answer is graded pass or fail on the criterion 'tides'.",
+    "graded_by": "Reviewer One",
+    "frozen_at": "2026-12-28T00:00:00Z"
+  }
+}

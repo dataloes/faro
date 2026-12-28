@@ -1,0 +1,3 @@
+{"name": "faro-slow-stream", "models": ["mock-1"],
+ "defaults": {"text": "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty", "chunk_delay_ms": 150,
+  "usage": {"input_tokens": 100, "output_tokens": 20, "reasoning_tokens": 0, "cache_read_tokens": 0}}, "steps": []}

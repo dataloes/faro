@@ -1,0 +1,701 @@
+{
+  "name": "faro-pi mock suite",
+  "base": {
+    "schema": "faro.pi.manifest/v1",
+    "participant": {
+      "route": "mock-openai",
+      "model": "mock-1",
+      "effort": "off"
+    },
+    "endpoint": {
+      "reasoning_models": [
+        "mock-reasoning"
+      ]
+    },
+    "task": {
+      "prompt": "Read the README and report the answer.",
+      "workdir_template": "workdir-basic",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ]
+    },
+    "instrumentation": {
+      "observer": true,
+      "tap": true,
+      "content": "full",
+      "stream": "summary",
+      "pi_mode": "json"
+    },
+    "billing": {
+      "allowed_classes": [
+        "simulated"
+      ],
+      "spend_authorized": false
+    },
+    "retry": {
+      "enabled": true,
+      "maxRetries": 3,
+      "baseDelayMs": 150
+    },
+    "limits": {
+      "wall_ms": 60000
+    }
+  },
+  "cases": [
+    {
+      "id": "oa-tool-roundtrip",
+      "purpose": "two tool calls then an answer; OpenAI-style wire",
+      "mock_scenario": "mock/tool-roundtrip.json",
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-tool-roundtrip",
+      "purpose": "same task and script over the Anthropic-style wire",
+      "mock_scenario": "mock/tool-roundtrip.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "oa-skill-loaded",
+      "purpose": "a declared skill is loaded; its identity and the changed system prompt are recorded",
+      "mock_scenario": "mock/tool-roundtrip.json",
+      "manifest": {
+        "task": {
+          "skills": [
+            "skills/faro-demo-skill"
+          ]
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "oa-observer-only",
+      "purpose": "no wire tap (what a hosted subscription route gets): provider facts come from inside Pi and are labelled as such",
+      "mock_scenario": "mock/tool-roundtrip.json",
+      "manifest": {
+        "instrumentation": {
+          "tap": false
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-observer-only",
+      "purpose": "observer-only evidence over the Anthropic-style wire",
+      "mock_scenario": "mock/tool-roundtrip.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        },
+        "instrumentation": {
+          "tap": false
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "oa-private-data-mode",
+      "purpose": "content=hash + native_content=drop: no prompt, tool argument or tool result text is kept anywhere in the harness planes, only hashes and sizes",
+      "mock_scenario": "mock/tool-roundtrip.json",
+      "manifest": {
+        "instrumentation": {
+          "content": "hash",
+          "native_content": "drop"
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "oa-retries-recover",
+      "purpose": "429 with retry-after, 500, dropped stream, then success",
+      "mock_scenario": "mock/retries.json",
+      "expect": {
+        "status": "completed_after_errors"
+      }
+    },
+    {
+      "id": "an-retries-recover",
+      "purpose": "same failures over the Anthropic-style wire",
+      "mock_scenario": "mock/retries.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        }
+      },
+      "expect": {
+        "status": "completed_after_errors"
+      }
+    },
+    {
+      "id": "oa-retries-exhausted",
+      "purpose": "provider fails every time; Pi gives up after maxRetries",
+      "mock_scenario": "mock/retries-exhausted.json",
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "oa-malformed-stream",
+      "purpose": "broken JSON frame inside a 200 stream: Pi OpenAI-style adapter does not retry it",
+      "mock_scenario": "mock/malformed.json",
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "an-malformed-stream",
+      "purpose": "same fault over the Anthropic-style wire: Pi retries it (adapter-dependent behaviour)",
+      "mock_scenario": "mock/malformed.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        }
+      },
+      "expect": {
+        "status": "completed_after_errors"
+      }
+    },
+    {
+      "id": "oa-usage-omitted",
+      "purpose": "provider omits usage on the final answer: tokens must be 'unavailable', not 0",
+      "mock_scenario": "mock/omit-usage.json",
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-usage-omitted",
+      "purpose": "usage omitted, Anthropic-style wire: Pi adapter throws on the missing usage block (negative result, preserved)",
+      "mock_scenario": "mock/omit-usage.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        }
+      },
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "oa-quota-exhausted",
+      "purpose": "quota runs out mid-task (429 insufficient_quota, retry-after 3600): stop, no fallback",
+      "mock_scenario": "mock/quota.json",
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "an-quota-exhausted",
+      "purpose": "quota exhaustion, Anthropic-style wire",
+      "mock_scenario": "mock/quota.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        }
+      },
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "oa-unknown-model",
+      "purpose": "model the provider does not serve: 400 model_not_found, no substitution",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "model": "mock-9-does-not-exist"
+        }
+      },
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "oa-effort-medium",
+      "purpose": "reasoning model at a supported effort; reasoning tokens reported",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "model": "mock-reasoning",
+          "effort": "medium"
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-effort-medium",
+      "purpose": "same over the Anthropic-style wire: effort travels as a thinking-token budget",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic",
+          "model": "mock-reasoning",
+          "effort": "medium"
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-effort-adaptive",
+      "purpose": "Anthropic-style wire with adaptive thinking: effort travels as output_config.effort",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic",
+          "model": "mock-reasoning",
+          "effort": "medium"
+        },
+        "endpoint": {
+          "compat": {
+            "forceAdaptiveThinking": true
+          }
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-effort-budget-strict",
+      "purpose": "strict effort on a budget-style wire: the manifest states the expected thinking budget and the tap lets the matching request through",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic",
+          "model": "mock-reasoning",
+          "effort": "medium",
+          "effort_policy": "strict",
+          "effort_budget_tokens": 8192
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "an-effort-budget-strict-mismatch",
+      "purpose": "strict effort on a budget-style wire with a different pinned budget: refused at the tap, provider receives nothing",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic",
+          "model": "mock-reasoning",
+          "effort": "medium",
+          "effort_policy": "strict",
+          "effort_budget_tokens": 4096
+        }
+      },
+      "expect": {
+        "status": "blocked_by_policy"
+      }
+    },
+    {
+      "id": "an-effort-budget-strict-unpinned",
+      "purpose": "strict effort on a budget-style wire without a pinned budget: a named level cannot be compared with a budget, so the tap refuses rather than guess",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic",
+          "model": "mock-reasoning",
+          "effort": "medium",
+          "effort_policy": "strict"
+        }
+      },
+      "expect": {
+        "status": "blocked_by_policy"
+      }
+    },
+    {
+      "id": "oa-effort-rejected",
+      "purpose": "effort 'minimal' is not accepted by the provider for this model: 400, no downgrade",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "model": "mock-reasoning",
+          "effort": "minimal"
+        }
+      },
+      "expect": {
+        "status": "ended_in_error"
+      }
+    },
+    {
+      "id": "oa-effort-clamped-record",
+      "purpose": "effort 'xhigh' is not defined for the model: Pi clamps silently; policy=record exposes it",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "model": "mock-reasoning",
+          "effort": "xhigh",
+          "effort_policy": "record"
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "oa-effort-clamped-strict",
+      "purpose": "same request with policy=strict: the tap refuses the clamped request before it reaches the provider",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "model": "mock-reasoning",
+          "effort": "xhigh",
+          "effort_policy": "strict"
+        }
+      },
+      "expect": {
+        "status": "blocked_by_policy"
+      }
+    },
+    {
+      "id": "oa-effort-on-nonreasoning",
+      "purpose": "effort 'high' requested for a model without reasoning: Pi drops it to 'off'",
+      "mock_scenario": "mock/reasoning.json",
+      "manifest": {
+        "participant": {
+          "model": "mock-1",
+          "effort": "high",
+          "effort_policy": "record"
+        }
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "oa-cancel-mid-stream",
+      "purpose": "controller cancels while the answer is streaming",
+      "mock_scenario": "mock/slow-stream.json",
+      "manifest": {
+        "interrupt": {
+          "on_event": "message_update",
+          "occurrence": 3,
+          "signal": "SIGTERM"
+        }
+      },
+      "expect": {
+        "status": "interrupted"
+      }
+    },
+    {
+      "id": "an-cancel-mid-stream",
+      "purpose": "cancel mid-stream, Anthropic-style wire",
+      "mock_scenario": "mock/slow-stream.json",
+      "manifest": {
+        "participant": {
+          "route": "mock-anthropic"
+        },
+        "interrupt": {
+          "on_event": "message_update",
+          "occurrence": 3,
+          "signal": "SIGTERM"
+        }
+      },
+      "expect": {
+        "status": "interrupted"
+      }
+    },
+    {
+      "id": "oa-cancel-mid-tool",
+      "purpose": "controller cancels while a tool subprocess is running",
+      "mock_scenario": "mock/slow-tool.json",
+      "manifest": {
+        "interrupt": {
+          "on_event": "tool_execution_start",
+          "delay_ms": 400,
+          "signal": "SIGTERM"
+        }
+      },
+      "expect": {
+        "status": "interrupted"
+      }
+    },
+    {
+      "id": "oa-hard-kill",
+      "purpose": "SIGKILL mid-stream: partial evidence, no observer shutdown record",
+      "mock_scenario": "mock/slow-stream.json",
+      "manifest": {
+        "interrupt": {
+          "on_event": "message_update",
+          "occurrence": 3,
+          "signal": "SIGKILL"
+        }
+      },
+      "expect": {
+        "status": "interrupted"
+      }
+    },
+    {
+      "id": "oa-wall-limit",
+      "purpose": "run exceeds its wall-clock limit",
+      "mock_scenario": "mock/slow-tool.json",
+      "manifest": {
+        "limits": {
+          "wall_ms": 1500
+        }
+      },
+      "expect": {
+        "status": "interrupted"
+      }
+    },
+    {
+      "id": "refuse-class-not-allowed",
+      "purpose": "metered API route while only 'subscription' is allowed: refused before launch",
+      "manifest": {
+        "participant": {
+          "route": "openai-api",
+          "model": "gpt-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "billing.class_allowed",
+          "billing.spend_authorized",
+          "credential.type",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-no-spend-authorization",
+      "purpose": "metered API class allowed but spend not authorized: refused",
+      "manifest": {
+        "participant": {
+          "route": "anthropic-api",
+          "model": "claude-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "metered_api"
+          ],
+          "spend_authorized": false
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "billing.spend_authorized",
+          "credential.type",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-subscription-without-oauth",
+      "purpose": "subscription route but the credential store holds an API key: refused instead of falling back to paid API",
+      "auth_file": "fixtures/auth-apikey-only.json",
+      "manifest": {
+        "participant": {
+          "route": "openai-codex-subscription",
+          "model": "gpt-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": [
+            "openai-codex-third-party-client-permitted",
+            "subscription-overage-disabled"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "credential.delivery",
+          "credential.type",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-claude-oauth-impersonation",
+      "purpose": "Claude subscription OAuth through Pi presents as Claude Code: blocked by policy",
+      "auth_file": "fixtures/auth-oauth-fake.json",
+      "manifest": {
+        "participant": {
+          "route": "anthropic-subscription-oauth",
+          "model": "claude-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": [
+            "subscription-overage-disabled"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "route.policy",
+          "credential.delivery",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-xai-without-attestation",
+      "purpose": "xAI subscription sign-in needs an operator attestation that this client is permitted",
+      "auth_file": "fixtures/auth-oauth-fake.json",
+      "manifest": {
+        "participant": {
+          "route": "xai-subscription",
+          "model": "grok-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": [
+            "subscription-overage-disabled"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "route.attestation",
+          "credential.delivery",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-codex-without-attestation",
+      "purpose": "Pi's Codex-backend sign-in reuses the Codex CLI's OAuth client id: needs an operator attestation that this is permitted",
+      "auth_file": "fixtures/auth-oauth-fake.json",
+      "manifest": {
+        "participant": {
+          "route": "openai-codex-subscription",
+          "model": "gpt-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": [
+            "subscription-overage-disabled"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "route.attestation",
+          "credential.delivery",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-chatgpt-signin-without-plan-scope",
+      "purpose": "Sign in with ChatGPT credential whose granted scopes lack chatgpt.tokens.use.direct: it authenticates, but plan usage is not granted",
+      "auth_file": "fixtures/auth-oauth-openai-identity-only.json",
+      "manifest": {
+        "participant": {
+          "route": "openai-chatgpt-signin",
+          "model": "gpt-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": [
+            "subscription-overage-disabled"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "credential.delivery",
+          "credential.scopes",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-subscription-without-overage-guard",
+      "purpose": "subscription sign-in with the plan scope, but nobody attested that paid continuation (purchased credits / extra usage) is off and spend is not authorized",
+      "auth_file": "fixtures/auth-oauth-openai-plan-scope.json",
+      "manifest": {
+        "participant": {
+          "route": "openai-chatgpt-signin",
+          "model": "gpt-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": []
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "billing.overage_guard",
+          "credential.delivery",
+          "data_use.training"
+        ]
+      }
+    },
+    {
+      "id": "refuse-native-loop-not-integrated",
+      "purpose": "Claude Code as a provider-native agent loop is a different participant class: named in the registry, refused, never mapped onto a Pi route",
+      "manifest": {
+        "participant": {
+          "route": "claude-code-native",
+          "model": "claude-x"
+        },
+        "billing": {
+          "allowed_classes": [
+            "subscription"
+          ],
+          "operator_attestations": [
+            "subscription-overage-disabled"
+          ]
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "failed_checks": [
+          "route.policy",
+          "data_use.training"
+        ]
+      }
+    }
+  ]
+}

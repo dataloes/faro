@@ -1,0 +1,50 @@
+{
+  "schema": "faro.pi.manifest/v1",
+  "run_id": "@RUN@",
+  "participant": {
+    "label": "MiniMax M4 high (Pi, MiniMax plan)",
+    "route": "minimax-plan",
+    "model": "MiniMax-M4",
+    "effort": "high"
+  },
+  "task": {
+    "prompt": "@PROMPT@"
+  },
+  "billing": {
+    "allowed_classes": [
+      "subscription"
+    ]
+  },
+  "data_use": {
+    "classification": "TRAINING_PERMITTED"
+  },
+  "pi_models": {
+    "providers": {
+      "minimax": {
+        "baseUrl": "https://api.minimax.io/anthropic",
+        "api": "anthropic-messages",
+        "apiKey": "$MINIMAX_API_KEY",
+        "models": [
+          {
+            "id": "MiniMax-M4",
+            "name": "MiniMax M4",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 524288,
+            "maxTokens": 131072
+          }
+        ]
+      }
+    }
+  },
+  "pi_models_note": "A custom models.json entry: context 524288, max output 131072, cost zero (a subscription, not a price), no thinking-level map. Delete pi_models to use Pi 1.10.0's own built-in M4 entry instead (context 1000000, max output 262144, adaptive thinking, list prices)."
+}

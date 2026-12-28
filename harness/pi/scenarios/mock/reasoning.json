@@ -1,0 +1,2 @@
+{"name": "faro-reasoning", "models": ["mock-1", "mock-reasoning"], "efforts": {"mock-reasoning": ["low", "medium", "high"]},
+ "defaults": {"text": "a reasoned answer", "usage": {"input_tokens": 500, "output_tokens": 200, "reasoning_tokens": 150, "cache_read_tokens": 0}}, "steps": []}

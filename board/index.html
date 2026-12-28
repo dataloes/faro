@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Inline CSS is permitted only for submitted pages in their sandboxed frames. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Lantern Room</title>
+<meta name="theme-color" content="#edf2f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1b22" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 48 48'%3E%3Cg stroke='%23122a35' stroke-width='2.6' stroke-linejoin='round' fill='none'%3E%3Cpath d='M11 17V12a10 10 0 0 1 20 0v5M10 19Q-1 28 11 39M32 19q11 9-1 20'/%3E%3Cpath fill='%23f67443' d='M7 18l8-7h12l8 7v2H7zM10 37h22l4 7H6z'/%3E%3Cpath fill='%23ffd374' d='M12 20h18l2 17H10z'/%3E%3Cpath d='M16 8h10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="theme.css">
+<script src="words.js"></script>
+<script src="viewer.js"></script>
+<script src="review.js"></script>
+<script src="flow.js"></script>
+<script src="board.js"></script>
+</head>
+<body>
+<svg class="symbols" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="lantern" viewBox="0 0 42 48"><g stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" fill="none"><path d="M11 17V12a10 10 0 0 1 20 0v5M10 19Q-1 28 11 39M32 19q11 9-1 20"/><path class="tin" d="M7 18l8-7h12l8 7v2H7zM10 37h22l4 7H6z"/><path class="pot" d="M12 20h18l2 17H10z"/><path class="flame" stroke="none" d="M21 23q-1 4-4 7a4 4 0 1 0 8 0z"/><path d="M16 8h10"/></g></symbol>
+<symbol id="sun"viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="active" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9m0 18a9 9 0 0 0 9-9M17 4.5l1 .7m2.2 2.4.2.5M4 16l.3.6M7 19.5l.6.3"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 5v9m0 4v.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.5-8 14.5-8 15 0"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="columns" viewBox="0 0 24 24"><path d="M3 4h5v16H3zm6.500 0h5v16h-5zM16 4h5v16h-5z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v6H4V6h6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<header><div class="wrap mast">
+<h1><a href="#show=open"><svg class="lantern" aria-hidden="true"><use href="#lantern"/></svg>Lantern Room</a></h1>
+<div id="filter" role="group" aria-label="Show rounds"></div>
+<span id="sample" hidden title="Made up to show the board. Nothing here was run.">Sample data</span>
+<a id="lens" hidden>Lens</a>
+<button type="button" id="reload" class="round" aria-label="Refresh now"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg></button>
+<button id="t" type="button" class="round" aria-label="Dark mode" aria-pressed="false"></button></div></header>
+<main class="wrap">
+<noscript><div class="scene out"><svg class="lantern" aria-hidden="true"><use href="#lantern"/></svg><h2>This page needs JavaScript</h2><p>Turn it on for this address and load the page again.</p></div></noscript>
+<p id="warning" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span></span></p>
+<div id="board"><div class="lighting" role="status"><span class="unseen">Loading the rounds…</span><div class="strip" data-n="3"><i></i><i></i><i></i></div><b></b><b></b></div></div>
+<div id="review" hidden></div>
+</main>
+<dialog id="view" aria-labelledby="vt">
+<div class="viewbar">
+<p id="vt"><b></b><span></span></p>
+<div id="vd" class="tabs" role="group" aria-label="What to look at" hidden></div>
+<div id="vp" class="pager" role="group" aria-label="Page through"><button type="button" class="round" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><span role="status"></span><button type="button" class="round" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button></div>
+<button id="va" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#columns"/></svg><span>Side by side</span></button>
+<button id="vs" type="button" aria-pressed="false" hidden>Source</button>
+<button id="vz" type="button" aria-pressed="false">Full size</button>
+<button id="vm" type="button" class="round" aria-label="Show the dark version" aria-pressed="false"></button>
+<a id="vl" class="button" target="_blank" rel="noopener noreferrer"><span>Open live page</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+<form method="dialog"><button class="round" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form></div>
+<div id="vb" tabindex="0"></div>
+</dialog>
+</body>
+</html>
