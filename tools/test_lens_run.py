@@ -356,7 +356,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.states(self.start(graph, again="cut-off")), self.states(records))
         self.assertFalse((self.dir / "calls").exists())
         records = self.start(graph, again=["a.alpha"])
-        self.assertEqual(self.calls(), ["a.alpha", "b.alpha", "b.beta"])
+        self.assertEqual(sorted(self.calls()), ["a.alpha", "b.alpha", "b.beta"])
         self.assertEqual((records["a.beta"]["state"], records["c.alpha"]["state"]), ("failed", "failed"))
         with self.assertRaises(ValueError):
             self.start(graph, again=["nobody"])

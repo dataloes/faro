@@ -201,7 +201,7 @@ test("wall limit only when the manifest sets one; a hung run is cut, kept and ma
 	const st = read(r, "harness-run-status.json");
 	assert.equal(st.child_exit.signal, "SIGTERM");
 	assert.ok(readFileSync(join(r.out, "controller.chain.jsonl"), "utf8").includes("limits.wall_ms=1500"));
-	assert.ok(st.telemetry.wall_ms >= 1400);
+	assert.ok(st.telemetry.wall_ms >= 1000); // the limit counts from launch: a slow machine spends part of it starting the accounting wrapper
 });
 
 test("sign-in: missing refuses (infra_failed) and starts nothing; stored login is used in place, never read into a record", async () => {

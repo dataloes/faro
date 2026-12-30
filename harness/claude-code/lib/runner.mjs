@@ -514,6 +514,7 @@ async function inner(manifest, opts, ctx) {
 	});
 	const tExit = rel();
 	ctx.childEndedAt = new Date().toISOString();
+	if (ru?.started_unix) [ctx.childStartedAt, ctx.childEndedAt] = [0, ru.wall_ms].map((ms) => new Date(ru.started_unix * 1000 + ms).toISOString()); // the wrapper's own start and end are not the child's
 	if (claudePid && claudePid !== child.pid) {
 		try {
 			process.kill(claudePid, 0);

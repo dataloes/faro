@@ -24,6 +24,7 @@ def main():
     assert sys.argv[2] == "--"
     cmd = sys.argv[3:]
     t0 = time.monotonic()
+    started_unix = time.time()  # the child's own start: the controller's stamp would include this wrapper's startup
     # The controller starts this wrapper with PYTHONCOERCECLOCALE=0 so that Python does not add LC_CTYPE to the
     # environment (PEP 538). Remove the switch again: the child must see exactly the environment the controller chose.
     os.environ.pop("PYTHONCOERCECLOCALE", None)
@@ -65,6 +66,7 @@ def main():
         "exit_code": os.WEXITSTATUS(status) if os.WIFEXITED(status) else None,
         "term_signal": signal.Signals(os.WTERMSIG(status)).name if os.WIFSIGNALED(status) else None,
         "wall_ms": wall_ms,
+        "started_unix": started_unix,
         "forwarded_signals": forwarded,
         # ru_* cover the child and every descendant it waited for (tool subprocesses included).
         "rusage": {

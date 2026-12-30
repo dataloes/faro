@@ -772,6 +772,7 @@ async function runManifestInner(manifest, opts, ctx) {
 		child.once("close", (code, signal) => fin(code, signal, null));
 	});
 	ctx.childEndedAt = new Date().toISOString();
+	if (rusage?.started_unix) [ctx.childStartedAt, ctx.childEndedAt] = [0, rusage.wall_ms].map((ms) => new Date(rusage.started_unix * 1000 + ms).toISOString()); // the wrapper's own start and end are not the child's
 	const tExit = rel();
 	// Never leave the participant running after the controller considers the run over.
 	if (piPid && piPid !== child.pid) {

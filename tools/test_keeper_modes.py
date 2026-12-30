@@ -82,6 +82,8 @@ from pathlib import Path
 
 class ModesTest(unittest.TestCase):
     def setUp(self):
+        if not (ROOT / ".git").exists():
+            self.skipTest("needs a git checkout to clone")
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.dir = Path(temp.name).resolve()
